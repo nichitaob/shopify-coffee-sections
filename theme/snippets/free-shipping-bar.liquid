@@ -1,0 +1,38 @@
+{%- comment -%}
+  How far the cart is from free delivery. Render it in the cart drawer and on the cart page:
+    {% render 'free-shipping-bar', threshold: settings.free_shipping_threshold %}
+  threshold is in the shop's main currency units (e.g. 600 = 600 lei). Re-rendered by the theme's
+  cart section refresh, so it stays right after quantities change.
+{%- endcomment -%}
+
+{%- liquid
+  assign limit = threshold | default: 600 | times: 100
+  assign left = limit | minus: cart.total_price
+  if limit > 0
+    assign percent = cart.total_price | times: 100 | divided_by: limit
+  else
+    assign percent = 100
+  endif
+  if percent > 100
+    assign percent = 100
+  endif
+-%}
+
+{%- if cart.item_count > 0 -%}
+  <div class="free-shipping" role="status">
+    {%- if left > 0 -%}
+      {%- assign left_money = left | money -%}
+      <p>{{ 'sections.free_shipping.left_html' | t: amount: left_money }}</p>
+    {%- else -%}
+      <p>{{ 'sections.free_shipping.done' | t }}</p>
+    {%- endif -%}
+    <div class="free-shipping__track"><span style="width: {{ percent }}%"></span></div>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .free-shipping { display: grid; gap: 0.6rem; margin-block: 1.2rem; }
+  .free-shipping p { margin: 0; font-size: 1.4rem; }
+  .free-shipping__track { height: 0.6rem; border-radius: 0.3rem; background: rgba(var(--color-foreground), 0.1); overflow: hidden; }
+  .free-shipping__track span { display: block; height: 100%; background: rgb(var(--color-foreground)); transition: width 0.4s; }
+{% endstylesheet %}

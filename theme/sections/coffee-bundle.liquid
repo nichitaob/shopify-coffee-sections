@@ -1,0 +1,81 @@
+{{ 'coffee-bundle.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign coffees = section.settings.collection.products
+  assign size = section.settings.bundle_size
+-%}
+
+<coffee-bundle
+  class="coffee-bundle page-width"
+  data-size="{{ size }}"
+  data-discount="{{ section.settings.discount }}"
+  data-money-format="{{ shop.money_format | escape }}"
+>
+  <div class="coffee-bundle__intro">
+    <h2 class="coffee-bundle__title">{{ section.settings.heading | escape }}</h2>
+    <p>{{ section.settings.text | escape }}</p>
+  </div>
+
+  {%- if coffees.size > 0 -%}
+    <ul class="coffee-bundle__grid" role="list">
+      {%- for product in coffees limit: 12 -%}
+        {%- assign variant = product.selected_or_first_available_variant -%}
+        <li class="coffee-bundle__item">
+          <label class="coffee-bundle__card{% unless variant.available %} is-sold-out{% endunless %}">
+            <input
+              type="checkbox"
+              name="coffee"
+              value="{{ variant.id }}"
+              data-price="{{ variant.price }}"
+              data-title="{{ product.title | escape }}"
+              {% unless variant.available %}disabled{% endunless %}
+            >
+            {%- if product.featured_image -%}
+              {{ product.featured_image | image_url: width: 480 | image_tag: loading: 'lazy', widths: '240, 360, 480', sizes: '(min-width: 990px) 240px, 45vw', alt: product.featured_image.alt }}
+            {%- endif -%}
+            <span class="coffee-bundle__name">{{ product.title }}</span>
+            <span class="coffee-bundle__notes">{{ product.metafields.custom.tasting_notes | default: product.type }}</span>
+            <span class="coffee-bundle__price">
+              {%- if variant.available -%}{{ variant.price | money }}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}
+            </span>
+          </label>
+        </li>
+      {%- endfor -%}
+    </ul>
+
+    <div class="coffee-bundle__bar" aria-live="polite">
+      <p class="coffee-bundle__status" data-status>
+        {{ 'sections.coffee_bundle.pick' | t: count: size }}
+      </p>
+      <p class="coffee-bundle__total">
+        <s data-full></s>
+        <strong data-total></strong>
+      </p>
+      <button type="button" class="button" data-add disabled>{{ 'sections.coffee_bundle.add' | t }}</button>
+    </div>
+    <p class="coffee-bundle__error" data-error hidden></p>
+  {%- else -%}
+    <p class="coffee-bundle__empty">{{ 'sections.coffee_bundle.empty' | t }}</p>
+  {%- endif -%}
+</coffee-bundle>
+
+<script src="{{ 'coffee-bundle.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "Coffee bundle",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Alcătuiește-ți setul" },
+    { "type": "text", "id": "text", "label": "Text", "default": "Alege trei cafele de 250 g și plătești cu 10% mai puțin." },
+    { "type": "collection", "id": "collection", "label": "Coffees to choose from" },
+    { "type": "range", "id": "bundle_size", "label": "Coffees in a set", "min": 2, "max": 6, "step": 1, "default": 3 },
+    {
+      "type": "range", "id": "discount", "label": "Discount shown, %", "min": 0, "max": 30, "step": 1, "default": 10,
+      "info": "Only the display. Create the matching automatic discount in Discounts (Buy X get Y or amount off products)."
+    }
+  ],
+  "presets": [{ "name": "Coffee bundle" }]
+}
+{% endschema %}

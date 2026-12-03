@@ -1,0 +1,21 @@
+{
+  "products": { "product": { "sold_out": "Stoc epuizat" } },
+  "sections": {
+    "coffee_bundle": {
+      "pick": "Alege {{ count }} cafele",
+      "add": "Adaugă setul în coș",
+      "empty": "Alege în editor colecția de cafele pentru set."
+    },
+    "roast_profile": {
+      "roast_level": "Prăjire",
+      "acidity": "Aciditate",
+      "body": "Corp",
+      "origin": "Origine",
+      "brew": "Se potrivește pentru"
+    },
+    "free_shipping": {
+      "left_html": "Mai adaugă <strong>{{ amount }}</strong> și livrarea e gratuită.",
+      "done": "Livrarea e gratuită."
+    }
+  }
+}

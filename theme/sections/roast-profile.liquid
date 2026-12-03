@@ -1,0 +1,75 @@
+{%- comment -%}
+  Product page: roast, acidity and body as small scales, plus tasting notes and brew tips.
+  Reads product metafields (namespace "custom"): roast_level, acidity, body (integer 1–5),
+  tasting_notes (single line text), origin (single line text), brew_methods (list of single line text).
+{%- endcomment -%}
+
+{%- liquid
+  assign m = product.metafields.custom
+  assign scales = 'roast_level,acidity,body' | split: ','
+-%}
+
+{%- if m.roast_level or m.tasting_notes -%}
+  <div class="roast-profile page-width">
+    <h2 class="roast-profile__title">{{ section.settings.heading | escape }}</h2>
+
+    {%- if m.tasting_notes -%}
+      <p class="roast-profile__notes">{{ m.tasting_notes }}</p>
+    {%- endif -%}
+
+    <dl class="roast-profile__scales">
+      {%- for key in scales -%}
+        {%- assign value = m[key].value | default: 0 -%}
+        {%- if value > 0 -%}
+          <div class="roast-profile__row">
+            {%- case key -%}
+              {%- when 'roast_level' -%}{%- assign label = 'sections.roast_profile.roast_level' | t -%}
+              {%- when 'acidity' -%}{%- assign label = 'sections.roast_profile.acidity' | t -%}
+              {%- else -%}{%- assign label = 'sections.roast_profile.body' | t -%}
+            {%- endcase -%}
+            <dt>{{ label }}</dt>
+            <dd>
+              <span class="roast-profile__scale" role="img" aria-label="{{ value }} / 5">
+                {%- for i in (1..5) -%}<i{% if i <= value %} class="is-on"{% endif %}></i>{%- endfor -%}
+              </span>
+            </dd>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </dl>
+
+    {%- if m.origin or m.brew_methods -%}
+      <p class="roast-profile__meta">
+        {%- if m.origin -%}{{ 'sections.roast_profile.origin' | t }}: {{ m.origin }}{%- endif -%}
+        {%- if m.origin and m.brew_methods -%}{{ ' · ' }}{%- endif -%}
+        {%- if m.brew_methods -%}{{ 'sections.roast_profile.brew' | t }}: {{ m.brew_methods.value | join: ', ' }}{%- endif -%}
+      </p>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .roast-profile { display: grid; gap: 1.6rem; padding-block: 3.2rem; max-width: 64rem; }
+  .roast-profile__title { margin: 0; }
+  .roast-profile__notes { font-size: 2rem; margin: 0; }
+  .roast-profile__scales { display: grid; gap: 1rem; margin: 0; }
+  .roast-profile__row { display: grid; grid-template-columns: 12rem 1fr; align-items: center; }
+  .roast-profile__row dd { margin: 0; }
+  .roast-profile__scale { display: inline-flex; gap: 0.4rem; }
+  .roast-profile__scale i { width: 3.2rem; height: 0.8rem; border-radius: 0.4rem; background: rgba(var(--color-foreground), 0.12); }
+  .roast-profile__scale i.is-on { background: rgb(var(--color-foreground)); }
+  .roast-profile__meta { margin: 0; color: rgba(var(--color-foreground), 0.75); }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Roast profile",
+  "tag": "section",
+  "class": "section",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Cum e la gust" }
+  ],
+  "presets": [{ "name": "Roast profile" }]
+}
+{% endschema %}

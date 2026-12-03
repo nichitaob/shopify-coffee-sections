@@ -1,0 +1,1 @@
+{ "sections": { "free-shipping": { "type": "cart-free-shipping", "settings": {} } }, "order": ["free-shipping"] }

@@ -1,0 +1,6 @@
+{
+  "sections": {
+    "profile": { "type": "roast-profile", "settings": {} }
+  },
+  "order": ["profile"]
+}

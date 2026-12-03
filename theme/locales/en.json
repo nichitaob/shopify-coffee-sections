@@ -1,0 +1,8 @@
+{
+  "products": { "product": { "sold_out": "Sold out" } },
+  "sections": {
+    "coffee_bundle": { "pick": "Pick {{ count }} coffees", "add": "Add the set to cart", "empty": "Choose the coffee collection for the set in the editor." },
+    "roast_profile": { "roast_level": "Roast", "acidity": "Acidity", "body": "Body", "origin": "Origin", "brew": "Good for" },
+    "free_shipping": { "left_html": "Add <strong>{{ amount }}</strong> more for free delivery.", "done": "Delivery is free." }
+  }
+}

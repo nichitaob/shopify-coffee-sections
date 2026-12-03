@@ -1,0 +1,15 @@
+{%- comment -%} Free-delivery progress on the cart page. In Dawn, render the snippet inside main-cart-items instead. {%- endcomment -%}
+<div class="page-width">
+  {% render 'free-shipping-bar', threshold: settings.free_shipping_threshold %}
+</div>
+
+{% schema %}
+{
+  "name": "Free delivery progress",
+  "tag": "section",
+  "class": "section",
+  "enabled_on": { "templates": ["cart"] },
+  "settings": [],
+  "presets": [{ "name": "Free delivery progress" }]
+}
+{% endschema %}

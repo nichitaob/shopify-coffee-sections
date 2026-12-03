@@ -1,0 +1,14 @@
+{
+  "name": "boabe-shopify-sections",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node check.mjs",
+    "preview": "node preview/render.mjs",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "@shopify/theme-check-node": "4.0.0",
+    "liquidjs": "10.30.1"
+  }
+}
