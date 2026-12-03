@@ -1,5 +1,7 @@
 # Shopify sections for a coffee roaster
 
+**Live demo:** https://nichitaob.github.io/shopify-coffee-sections/preview/ (the sections rendered with sample products)
+
 Custom Online Store 2.0 sections for a specialty coffee shop on Shopify, built to drop into Dawn or any
 2.0 theme, plus the product catalogue as an import file.
 
