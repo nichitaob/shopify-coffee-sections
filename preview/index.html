@@ -1,0 +1,161 @@
+<!doctype html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boabe: secțiuni Shopify (previzualizare)</title>
+<style>
+  :root { --color-foreground: 33, 28, 24; --color-background: 250, 247, 242; font-size: 62.5%; }
+  body { margin: 0; background: rgb(var(--color-background)); color: rgb(var(--color-foreground)); font: 1.6rem/1.5 "Segoe UI", system-ui, sans-serif; }
+  .page-width { max-width: 120rem; margin: 0 auto; padding-inline: 2rem; }
+  h2 { font: 400 3.4rem/1.1 Georgia, serif; }
+  .button { font: 600 1.5rem system-ui, sans-serif; padding: 1.3rem 2.4rem; border: 0; background: rgb(var(--color-foreground)); color: rgb(var(--color-background)); cursor: pointer; }
+  .button:disabled { opacity: .4; cursor: not-allowed; }
+  .note { font-size: 1.3rem; color: rgba(var(--color-foreground), .6); padding-block: 2rem; }
+  .preview-band { padding-block: 1rem; border-top: 0.1rem solid rgba(var(--color-foreground), .12); }
+  
+  .roast-profile { display: grid; gap: 1.6rem; padding-block: 3.2rem; max-width: 64rem; }
+  .roast-profile__title { margin: 0; }
+  .roast-profile__notes { font-size: 2rem; margin: 0; }
+  .roast-profile__scales { display: grid; gap: 1rem; margin: 0; }
+  .roast-profile__row { display: grid; grid-template-columns: 12rem 1fr; align-items: center; }
+  .roast-profile__row dd { margin: 0; }
+  .roast-profile__scale { display: inline-flex; gap: 0.4rem; }
+  .roast-profile__scale i { width: 3.2rem; height: 0.8rem; border-radius: 0.4rem; background: rgba(var(--color-foreground), 0.12); }
+  .roast-profile__scale i.is-on { background: rgb(var(--color-foreground)); }
+  .roast-profile__meta { margin: 0; color: rgba(var(--color-foreground), 0.75); }
+
+
+  .free-shipping { display: grid; gap: 0.6rem; margin-block: 1.2rem; }
+  .free-shipping p { margin: 0; font-size: 1.4rem; }
+  .free-shipping__track { height: 0.6rem; border-radius: 0.3rem; background: rgba(var(--color-foreground), 0.1); overflow: hidden; }
+  .free-shipping__track span { display: block; height: 100%; background: rgb(var(--color-foreground)); transition: width 0.4s; }
+
+</style>
+<script>
+  // stand-in for Shopify's Cart API in the preview
+  window.fetch = async (url, opts) => ({ ok: true, json: async () => ({ items: JSON.parse(opts.body).items }) });
+</script></head><body>
+<link rel="stylesheet" href="../theme/assets/coffee-bundle.css"><coffee-bundle
+  class="coffee-bundle page-width"
+  data-size="3"
+  data-discount="10"
+  data-money-format="{{amount}} lei"
+>
+  <div class="coffee-bundle__intro">
+    <h2 class="coffee-bundle__title">Alcătuiește-ți setul</h2>
+    <p>Alege trei cafele de 250 g și plătești cu 10% mai puțin.</p>
+  </div><ul class="coffee-bundle__grid" role="list"><li class="coffee-bundle__item">
+          <label class="coffee-bundle__card">
+            <input
+              type="checkbox"
+              name="coffee"
+              value="1"
+              data-price="18500"
+              data-title="Etiopia Sidamo"
+              
+            ><img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20400%22%3E%3Crect%20width%3D%22400%22%20height%3D%22400%22%20fill%3D%22%23efe9df%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M120%2070h160l18%20290H102z%22%20fill%3D%22%23cdb48f%22%2F%3E%3Cpath%20d%3D%22M120%2070h160l-6%2022H126z%22%20fill%3D%22%23b89c74%22%2F%3E%0A%20%20%3Crect%20x%3D%22140%22%20y%3D%22150%22%20width%3D%22120%22%20height%3D%22150%22%20fill%3D%22%23c9a227%22%2F%3E%0A%20%20%3Ctext%20x%3D%22200%22%20y%3D%22205%22%20font-family%3D%22Georgia%2C%20serif%22%20font-size%3D%2222%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EEtiopia%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%22200%22%20y%3D%22232%22%20font-family%3D%22Georgia%2C%20serif%22%20font-size%3D%2215%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%20opacity%3D%22.85%22%3ESidamo%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%22200%22%20y%3D%22280%22%20font-family%3D%22system-ui%2C%20sans-serif%22%20font-size%3D%2212%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%20letter-spacing%3D%222%22%3E250%20G%20%C2%B7%20BOABE%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Punga de cafea Etiopia Sidamo" loading="lazy" width="400" height="400"><span class="coffee-bundle__name">Etiopia Sidamo</span>
+            <span class="coffee-bundle__notes">Caisă, iasomie, ceai negru</span>
+            <span class="coffee-bundle__price">185,00 lei</span>
+          </label>
+        </li><li class="coffee-bundle__item">
+          <label class="coffee-bundle__card">
+            <input
+              type="checkbox"
+              name="coffee"
+              value="2"
+              data-price="16500"
+              data-title="Columbia Huila"
+              
+            ><img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20400%22%3E%3Crect%20width%3D%22400%22%20height%3D%22400%22%20fill%3D%22%23efe9df%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M120%2070h160l18%20290H102z%22%20fill%3D%22%23cdb48f%22%2F%3E%3Cpath%20d%3D%22M120%2070h160l-6%2022H126z%22%20fill%3D%22%23b89c74%22%2F%3E%0A%20%20%3Crect%20x%3D%22140%22%20y%3D%22150%22%20width%3D%22120%22%20height%3D%22150%22%20fill%3D%22%23a6452f%22%2F%3E%0A%20%20%3Ctext%20x%3D%22200%22%20y%3D%22205%22%20font-family%3D%22Georgia%2C%20serif%22%20font-size%3D%2222%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EColumbia%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%22200%22%20y%3D%22232%22%20font-family%3D%22Georgia%2C%20serif%22%20font-size%3D%2215%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%20opacity%3D%22.85%22%3EHuila%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%22200%22%20y%3D%22280%22%20font-family%3D%22system-ui%2C%20sans-serif%22%20font-size%3D%2212%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%20letter-spacing%3D%222%22%3E250%20G%20%C2%B7%20BOABE%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Punga de cafea Columbia Huila" loading="lazy" width="400" height="400"><span class="coffee-bundle__name">Columbia Huila</span>
+            <span class="coffee-bundle__notes">Caramel, măr roșu, nucă</span>
+            <span class="coffee-bundle__price">165,00 lei</span>
+          </label>
+        </li><li class="coffee-bundle__item">
+          <label class="coffee-bundle__card">
+            <input
+              type="checkbox"
+              name="coffee"
+              value="3"
+              data-price="21000"
+              data-title="Kenya AA"
+              
+            ><img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20400%22%3E%3Crect%20width%3D%22400%22%20height%3D%22400%22%20fill%3D%22%23efe9df%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M120%2070h160l18%20290H102z%22%20fill%3D%22%23cdb48f%22%2F%3E%3Cpath%20d%3D%22M120%2070h160l-6%2022H126z%22%20fill%3D%22%23b89c74%22%2F%3E%0A%20%20%3Crect%20x%3D%22140%22%20y%3D%22150%22%20width%3D%22120%22%20height%3D%22150%22%20fill%3D%22%233f6c51%22%2F%3E%0A%20%20%3Ctext%20x%3D%22200%22%20y%3D%22205%22%20font-family%3D%22Georgia%2C%20serif%22%20font-size%3D%2222%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EKenya%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%22200%22%20y%3D%22232%22%20font-family%3D%22Georgia%2C%20serif%22%20font-size%3D%2215%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%20opacity%3D%22.85%22%3EAA%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%22200%22%20y%3D%22280%22%20font-family%3D%22system-ui%2C%20sans-serif%22%20font-size%3D%2212%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%20letter-spacing%3D%222%22%3E250%20G%20%C2%B7%20BOABE%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Punga de cafea Kenya AA" loading="lazy" width="400" height="400"><span class="coffee-bundle__name">Kenya AA</span>
+            <span class="coffee-bundle__notes">Coacăză neagră, grepfrut</span>
+            <span class="coffee-bundle__price">210,00 lei</span>
+          </label>
+        </li><li class="coffee-bundle__item">
+          <label class="coffee-bundle__card">
+            <input
+              type="checkbox"
+              name="coffee"
+              value="4"
+              data-price="15500"
+              data-title="Brazilia Santos"
+              
+            ><img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20400%22%3E%3Crect%20width%3D%22400%22%20height%3D%22400%22%20fill%3D%22%23efe9df%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M120%2070h160l18%20290H102z%22%20fill%3D%22%23cdb48f%22%2F%3E%3Cpath%20d%3D%22M120%2070h160l-6%2022H126z%22%20fill%3D%22%23b89c74%22%2F%3E%0A%20%20%3Crect%20x%3D%22140%22%20y%3D%22150%22%20width%3D%22120%22%20height%3D%22150%22%20fill%3D%22%236b4a2f%22%2F%3E%0A%20%20%3Ctext%20x%3D%22200%22%20y%3D%22205%22%20font-family%3D%22Georgia%2C%20serif%22%20font-size%3D%2222%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EBrazilia%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%22200%22%20y%3D%22232%22%20font-family%3D%22Georgia%2C%20serif%22%20font-size%3D%2215%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%20opacity%3D%22.85%22%3ESantos%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%22200%22%20y%3D%22280%22%20font-family%3D%22system-ui%2C%20sans-serif%22%20font-size%3D%2212%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%20letter-spacing%3D%222%22%3E250%20G%20%C2%B7%20BOABE%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Punga de cafea Brazilia Santos" loading="lazy" width="400" height="400"><span class="coffee-bundle__name">Brazilia Santos</span>
+            <span class="coffee-bundle__notes">Ciocolată, alune de pădure</span>
+            <span class="coffee-bundle__price">155,00 lei</span>
+          </label>
+        </li><li class="coffee-bundle__item">
+          <label class="coffee-bundle__card">
+            <input
+              type="checkbox"
+              name="coffee"
+              value="5"
+              data-price="19000"
+              data-title="Guatemala Antigua"
+              
+            ><img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20400%22%3E%3Crect%20width%3D%22400%22%20height%3D%22400%22%20fill%3D%22%23efe9df%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M120%2070h160l18%20290H102z%22%20fill%3D%22%23cdb48f%22%2F%3E%3Cpath%20d%3D%22M120%2070h160l-6%2022H126z%22%20fill%3D%22%23b89c74%22%2F%3E%0A%20%20%3Crect%20x%3D%22140%22%20y%3D%22150%22%20width%3D%22120%22%20height%3D%22150%22%20fill%3D%22%237a2e48%22%2F%3E%0A%20%20%3Ctext%20x%3D%22200%22%20y%3D%22205%22%20font-family%3D%22Georgia%2C%20serif%22%20font-size%3D%2222%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EGuatemala%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%22200%22%20y%3D%22232%22%20font-family%3D%22Georgia%2C%20serif%22%20font-size%3D%2215%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%20opacity%3D%22.85%22%3EAntigua%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%22200%22%20y%3D%22280%22%20font-family%3D%22system-ui%2C%20sans-serif%22%20font-size%3D%2212%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%20letter-spacing%3D%222%22%3E250%20G%20%C2%B7%20BOABE%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Punga de cafea Guatemala Antigua" loading="lazy" width="400" height="400"><span class="coffee-bundle__name">Guatemala Antigua</span>
+            <span class="coffee-bundle__notes">Cacao, prună, condimente</span>
+            <span class="coffee-bundle__price">190,00 lei</span>
+          </label>
+        </li><li class="coffee-bundle__item">
+          <label class="coffee-bundle__card is-sold-out">
+            <input
+              type="checkbox"
+              name="coffee"
+              value="6"
+              data-price="17500"
+              data-title="Columbia Decaf"
+              disabled
+            ><img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20400%22%3E%3Crect%20width%3D%22400%22%20height%3D%22400%22%20fill%3D%22%23efe9df%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M120%2070h160l18%20290H102z%22%20fill%3D%22%23cdb48f%22%2F%3E%3Cpath%20d%3D%22M120%2070h160l-6%2022H126z%22%20fill%3D%22%23b89c74%22%2F%3E%0A%20%20%3Crect%20x%3D%22140%22%20y%3D%22150%22%20width%3D%22120%22%20height%3D%22150%22%20fill%3D%22%232f4858%22%2F%3E%0A%20%20%3Ctext%20x%3D%22200%22%20y%3D%22205%22%20font-family%3D%22Georgia%2C%20serif%22%20font-size%3D%2222%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EColumbia%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%22200%22%20y%3D%22232%22%20font-family%3D%22Georgia%2C%20serif%22%20font-size%3D%2215%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%20opacity%3D%22.85%22%3EDecaf%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%22200%22%20y%3D%22280%22%20font-family%3D%22system-ui%2C%20sans-serif%22%20font-size%3D%2212%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%20letter-spacing%3D%222%22%3E250%20G%20%C2%B7%20BOABE%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Punga de cafea Columbia Decaf" loading="lazy" width="400" height="400"><span class="coffee-bundle__name">Columbia Decaf</span>
+            <span class="coffee-bundle__notes">Zahăr ars, migdale</span>
+            <span class="coffee-bundle__price">Stoc epuizat</span>
+          </label>
+        </li></ul>
+
+    <div class="coffee-bundle__bar" aria-live="polite">
+      <p class="coffee-bundle__status" data-status>
+        Alege 3 cafele
+      </p>
+      <p class="coffee-bundle__total">
+        <s data-full></s>
+        <strong data-total></strong>
+      </p>
+      <button type="button" class="button" data-add disabled>Adaugă setul în coș</button>
+    </div>
+    <p class="coffee-bundle__error" data-error hidden></p></coffee-bundle>
+
+<script src="../theme/assets/coffee-bundle.js" defer="defer"></script>
+
+
+
+<div class="preview-band"><div class="roast-profile page-width">
+    <h2 class="roast-profile__title">Cum e la gust</h2><p class="roast-profile__notes">Caisă, iasomie, ceai negru</p><dl class="roast-profile__scales"><div class="roast-profile__row"><dt>Prăjire</dt>
+            <dd>
+              <span class="roast-profile__scale" role="img" aria-label="2 / 5"><i class="is-on"></i><i class="is-on"></i><i></i><i></i><i></i></span>
+            </dd>
+          </div><div class="roast-profile__row"><dt>Aciditate</dt>
+            <dd>
+              <span class="roast-profile__scale" role="img" aria-label="4 / 5"><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i></i></span>
+            </dd>
+          </div><div class="roast-profile__row"><dt>Corp</dt>
+            <dd>
+              <span class="roast-profile__scale" role="img" aria-label="2 / 5"><i class="is-on"></i><i class="is-on"></i><i></i><i></i><i></i></span>
+            </dd>
+          </div></dl><p class="roast-profile__meta">Origine: Etiopia, Sidamo · Se potrivește pentru: V60, Chemex, Aeropress</p></div>
+
+
+</div>
+<div class="preview-band page-width" style="max-width:48rem;margin-left:max(2rem,calc((100% - 116rem)/2))"><h2 style="font-size:2.2rem">Coșul (bara de livrare gratuită)</h2><div class="free-shipping" role="status"><p>Mai adaugă <strong>230,00 lei</strong> și livrarea e gratuită.</p><div class="free-shipping__track"><span style="width: 61.666666666666664%"></span></div>
+  </div>
+</div>
+<p class="note page-width">Previzualizare locală. În magazin, secțiunile se pun din editorul temei.</p>
+</body></html>
